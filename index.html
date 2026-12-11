@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hrushikesh Deshmukh</title>
+<meta name="claude:search" content="A one-page personal website for a software engineer who works on AI agents, agent evaluations and AI safety. It has a short bio, an experience timeline, research and open-source projects, and an interactive 'then what?' widget that steps through engineering decisions one question at a time. Dark plum design with a branching question tree drawn in the header. Personal homepage, portfolio, GitHub Pages site.">
+<meta name="description" content="Hrushikesh (Rishi) Deshmukh: software engineer working on AI agents, agent evaluations and AI safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, a little playful; an engineer's homepage, not a brochure
+   IDEA: the page behaves like a recursion of one question, tataḥ kiṁ ("then what?")
+   PICTURE: a branching question tree in the header; one lit path walks root to leaf
+   COLOUR and TYPE: plum-black ground, white ink, rose accent, dusk support; Inter Tight 300 large, Inter body, Tiro Devanagari for the motif
+   LAYOUT: full-width bands; header splits name and tree, stacks under 860px */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#221529;--card:#2a1a31;--ink:#f7eff5;--mute:#c4b4c8;--rose:#ff8fa3;--dusk:#8f7aa8;--line:rgba(247,239,245,.13)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,46px);margin-bottom:22px}
+h3{font-size:21px;font-weight:500}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+nav{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px max(5vw,18px)}
+nav b{font-family:"Inter Tight";font-weight:500;margin-right:auto;color:var(--ink)}
+nav a{color:var(--mute);text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,680px)}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.hero .aka{color:var(--dusk);font-size:22px;margin:10px 0 22px;font-family:"Inter Tight"}
+.lede{font-size:19px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+.pill:hover{border-color:var(--rose)}
+.todo{border-style:dashed;color:var(--mute);background:transparent}
+.todo::before{content:"To add: ";color:var(--rose)}
+.fig{position:relative;aspect-ratio:6/5;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig figcaption{position:absolute;right:0;bottom:-6px;color:var(--mute);font-size:14px}
+.edge{fill:none;stroke:var(--dusk);stroke-opacity:.35;stroke-width:1.4}
+.edge.on{stroke:var(--rose);stroke-opacity:1;stroke-width:2.6}
+.node{fill:var(--bg);stroke:var(--dusk);stroke-width:1.6}
+.node.on{fill:var(--rose);stroke:var(--rose)}
+.deva{font-family:"Tiro Devanagari Sanskrit",serif;fill:var(--ink);opacity:.09}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px)}
+.facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px}
+.facts span{color:var(--mute)}
+.role{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:30px 0;border-top:1px solid var(--line)}
+.role .when{color:var(--mute);font-size:15px}
+.role .num{font-family:"Inter Tight";font-weight:300;font-size:clamp(34px,4vw,46px);color:var(--rose);line-height:1;margin-top:14px;white-space:nowrap}
+.role .numl{color:var(--mute);font-size:14px;margin-top:6px}
+.role .org{color:var(--dusk);margin:4px 0 12px}
+.role ul{margin:0;padding-left:20px}.role li{margin:0 0 8px;max-width:72ch}
+details summary{cursor:pointer;color:var(--rose);min-height:44px;display:flex;align-items:center;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";margin-right:6px}details[open] summary::before{content:"− "}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .k{color:var(--dusk);font-size:14px}
+.card p{font-size:15.5px;color:var(--mute);margin:0}
+.card .go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:16px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.pipe span{border:1px solid var(--rose);color:var(--ink);border-radius:8px;padding:3px 10px;font-size:14px}
+.pipe i{color:var(--dusk);font-style:normal}
+.reading{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.reading li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.reading li span{color:var(--mute);font-size:15.5px}
+.tw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button,.ctl button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--rose);color:var(--rose)}
+.chain{list-style:none;padding:0;margin:0;counter-reset:s}
+.chain li{position:relative;padding:14px 0 14px 54px;border-left:2px solid var(--line);margin-left:18px;animation:rise .45s ease both}
+.chain li::before{counter-increment:s;content:counter(s);position:absolute;left:-19px;top:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1.5px solid var(--dusk);font-size:14px;color:var(--mute)}
+.chain li:last-child::before{background:var(--rose);border-color:var(--rose);color:var(--bg)}
+.chain li.q{color:var(--rose);font-family:"Tiro Devanagari Sanskrit",serif;padding-block:4px}
+.chain li.q::before{content:"";width:10px;height:10px;left:-6px;top:12px;background:var(--rose);border:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ctl .main{background:var(--rose);color:var(--bg);border-color:var(--rose);font-weight:600}
+.ctl button:disabled{opacity:.45;cursor:default}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;border-radius:12px;padding:6px 14px;line-height:1.25}
+.tabs button small{color:var(--dusk);font-size:12.5px}
+.prog{color:var(--dusk);font-size:14px;margin-bottom:10px}
+.take{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--rose);font-family:"Inter Tight";font-size:clamp(20px,2.4vw,26px);font-weight:300;line-height:1.25;animation:rise .45s ease both}
+.take span{display:block;font-family:Inter;font-size:13px;color:var(--rose);margin-bottom:6px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,3vw,40px)}
+.tri h3{margin-bottom:14px;color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.plain{list-style:none;padding:0;margin:0}.plain li{padding:10px 0;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.fig{max-width:560px}.cols,.tw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.role,.reading li{grid-template-columns:minmax(0,1fr);gap:8px}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}body{font-size:16px}.lede{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chain li,.take{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <b>Rishi Deshmukh</b>
+  <a href="#about">About</a><a href="#work">Work</a><a href="#research">Research</a><a href="#code">Open source</a><a href="#then-what">Then what?</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Hrushikesh Deshmukh</h1>
+    <div class="aka">Rishi. Software engineer, Irvine, California.</div>
+    <p class="lede">I work on AI agents and on the evaluations that decide whether they are ready to ship. Before agents, I spent years on distributed systems and healthcare data platforms at AWS, LabCorp and IBM.</p>
+    <p>Lately my attention goes to the safety end of that work: agent evaluations, AI control, and whether a model's stated reasoning is what actually drives its answer.</p>
+    <div class="links">
+      <a class="pill" href="https://github.com/iHrushikesh">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/hrushikesh">LinkedIn</a>
+    </div>
+  </div>
+  <figure class="fig" aria-label="A tree of questions branching left to right; one lit path runs from the root to a leaf">
+    <svg id="tree" viewBox="0 0 600 500" role="img" aria-hidden="true"></svg>
+    <figcaption>tataḥ kiṁ: then what?</figcaption>
+  </figure>
+</div></header>
+
+<section id="about" class="band alt"><div class="wrap cols">
+  <div>
+    <h2>About</h2>
+    <p>Most recently I was a software engineer at Amazon, working on developer tooling for the Vega SDK. Before that I worked on Network Load Balancer at AWS, and spent ten years at LabCorp leading healthcare data and analytics platforms.</p>
+    <p>I write under the Sanskrit question <em>tataḥ kiṁ</em>, "then what?", from Adi Shankaracharya's Guru Ashtakam. I ask it of assumptions more than of conclusions.</p>
+  </div>
+  <ul class="facts" aria-label="At a glance">
+    <li><span>Now</span>Agent evaluation and AI safety research</li>
+    <li><span>Recent</span>Developer tooling at Amazon</li>
+    <li><span>Before</span>AWS, LabCorp, IBM</li>
+    <li><span>Education</span>M.S. Computer Science, UIUC. B.E. Mechanical Engineering, University of Pune</li>
+    <li><span>Certified</span>Sun Certified Java Developer</li>
+  </ul>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+  <h2>Work</h2>
+  <div id="roles"></div>
+</div></section>
+
+<section id="research" class="band alt"><div class="wrap">
+  <h2>Research</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="k">Paper and code, 2026</div>
+      <h3>Signals, Not Rules</h3>
+      <p>A study of how an offline coding agent loses time and work, and which kinds of control actually change its behaviour. Written for the paper track of Google DeepMind's Gemma 4 Developer Agent competition on Kaggle.</p>
+      <div class="pipe" aria-label="Agent roles"><span>localizer</span><i>→</i><span>coder</span><i>→</i><span>verifier</span><i>→</i><span>finalizer</span></div>
+      <div class="go"><a href="https://github.com/iHrushikesh/signals-not-rules">Paper and code on GitHub</a></div>
+    </article>
+    <article class="card">
+      <div class="k">Exploratory probe</div>
+      <h3>S/E/A consistency probe</h3>
+      <p>An API-only probe of whether a reasoning model's visible reasoning matches what actually drives its answer. Exploratory; early results were inconclusive.</p>
+    </article>
+  </div>
+  <h3 style="margin-top:44px">Papers I have worked through closely</h3>
+  <ul class="reading" id="reading"></ul>
+</div></section>
+
+<section id="code" class="band"><div class="wrap">
+  <h2>Open source</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="k">Python · MCP</div>
+      <h3>chroma-db-mcp</h3>
+      <p>A fully local memory server for Claude Code, with semantic search and no cloud services.</p>
+      <div class="go"><a href="https://github.com/iHrushikesh/chroma-db-mcp">Repository</a></div>
+    </article>
+    <article class="card">
+      <div class="k">npm · Vega SDK</div>
+      <h3>Vega SDK packages on npm</h3>
+      <p>Led the move of the Vega SDK's npm packages to public distribution, and published the Builder Tools MCP package.</p>
+      <div class="go"><a href="https://developer.amazon.com/docs/adbt/home">Amazon's docs for Builder Tools</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="then-what" class="band alt"><div class="wrap tw">
+  <div>
+    <h2>Then what?</h2>
+    <p>Seven decisions from my work and research, one question at a time. Each step asks <em>tataḥ kiṁ</em> of the one before it, until the answer changes what gets built. Pick one, or keep pressing the button to go through them all.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="note">Keyboard: Enter or the right arrow asks the next question.</p>
+  </div>
+  <div>
+    <div class="prog" id="prog"></div>
+    <ol class="chain" id="chain" aria-live="polite"></ol>
+    <div class="take" id="take" hidden></div>
+    <div class="ctl">
+      <button class="main" id="next" type="button">Then what?</button>
+      <button id="reset" type="button">Start over</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="interests" class="band"><div class="wrap">
+  <h2>Interests</h2>
+  <div class="tri">
+    <div>
+      <h3>Exploring</h3>
+      <div class="chips"><span>AI alignment and safety</span><span>Mechanistic interpretability</span><span>LLM systems</span><span>AI infrastructure</span><span>Developer experience</span><span>Distributed systems</span></div>
+    </div>
+    <div>
+      <h3>Learning</h3>
+      <ul class="plain"><li>The ARENA AI safety and interpretability curriculum</li><li>TransformerLens and mechanistic interpretability</li><li>LLM evaluation and alignment</li><li>Deep learning research papers</li></ul>
+    </div>
+    <div>
+      <h3>Off hours</h3>
+      <ul class="plain"><li>Baking pizza</li><li>Weekend hikes</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" class="band alt"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Happy to talk about agent evaluations, AI control, or anything on this page.</p>
+  <div class="links">
+    <a class="pill" href="https://github.com/iHrushikesh">github.com/iHrushikesh</a>
+    <a class="pill" href="https://www.linkedin.com/in/hrushikesh">linkedin.com/in/hrushikesh</a>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">© 2026 Hrushikesh Deshmukh. A static page, hosted on GitHub Pages.</div></footer>
+
+<script>
+{
+const roles=[
+ {org:"Amazon",title:"Software Development Engineer",when:"Aug 2025 to Aug 2026",loc:"Irvine, CA",
+  pts:["Owned developer tooling and SDK initiatives for the Vega SDK, used by third-party developers building for Amazon Devices.",
+       "Led the move of the SDK's packages to public distribution, coordinated across several teams."]},
+ {org:"Amazon Web Services",title:"Software Development Engineer, Network Load Balancer",when:"Aug 2022 to Aug 2025",loc:"Remote",
+  pts:["Redesigned and automated fleet scaling for Network Load Balancer, rolled out worldwide.",
+       "Built safeguards that protect live traffic during surges and failover."]},
+ {org:"LabCorp",title:"Technical Lead, later Executive Lead Engineer",when:"2012 to 2022",loc:"",
+  pts:["Led the cloud modernization of clinical analytics and provider-facing platforms.",
+       "Built and owned the COVID variant surveillance system behind CDC reporting.",
+       "Brought machine learning models into production on AWS."]},
+ {org:"IBM",title:"Solutions Architect, Sterling Commerce",when:"2010 to 2012",loc:"",
+  pts:["Architecture and integrations for enterprise order-management deployments."]},
+ {org:"Earlier",title:"Tata Motors, then Wipro",when:"",loc:"",
+  pts:["Mechanical engineering, then a move into software."]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('roles').innerHTML=roles.map(r=>`<div class="role"><div><div class="when">${esc(r.when)}</div>${r.loc?`<div class="when">${esc(r.loc)}</div>`:''}</div><div><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div><ul>${r.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('');
+
+const reading=[
+ ["AI Control: Improving Safety Despite Intentional Subversion","https://arxiv.org/abs/2312.06942","Safety that holds even if the model is working against you."],
+ ["Adaptive Deployment of Untrusted LLMs","https://arxiv.org/abs/2411.17693","Control protocols that adapt over a deployment."],
+ ["Alignment Faking in Large Language Models","https://arxiv.org/abs/2412.14093","What it means for behavioural evaluation."],
+ ["Agentic Misalignment: How LLMs Could Be Insider Threats","https://arxiv.org/abs/2510.05179","Agent behaviour under goal conflict."],
+ ["AI Sandbagging","https://arxiv.org/abs/2406.07358","Strategic underperformance on evaluations."]
+];
+document.getElementById('reading').innerHTML=reading.map(([t,u,n])=>`<li><a href="${esc(u)}">${esc(t)}</a><span>${esc(n)}</span></li>`).join('');
+
+const chains=[
+ {name:"Scaling a fleet",where:"AWS",steps:["Scale the fleet when an event says more capacity is needed. The event system is reliable.","So a missed event is unlikely.","Unlikely is not never. Across a global fleet, a missed event is a scaling step that silently never happens.","Nobody notices until traffic arrives and the capacity isn't there.","Replace the one-shot trigger with a loop that keeps checking and retrying, even when everything around it has failed.","Guard the version already in production while the new one is built."],take:"Low risk is not no risk. At scale, design for recovery, not for the happy path."},
+ {name:"Surviving a surge",where:"AWS",steps:["A traffic surge arrives and an instance runs out of room for connections.","Something has to be dropped.","Dropping at random cuts off people in the middle of real work.","Drop idle connections first, so active traffic survives.","Better still, start scaling before instances get that full, so dropping anything becomes rare."],take:"Decide in advance what to sacrifice, then work so you rarely have to."},
+ {name:"Picking samples",where:"LabCorp",steps:["Choose a fixed weekly sample for sequencing, spread fairly across regions.","Inputs arrive all week, and every pick is final.","Pick too few and small regions go unrepresented. Pick too many and cost climbs.","Quotas work while cases are high. When cases fall, the same quotas leave the sample short.","Keep the policy flexible and human-tuned instead of automating it too early."],take:"When a problem is new and its lifetime is unknown, keep the policy easy to change."},
+ {name:"Leaving a vendor platform",where:"LabCorp",steps:["The vendor platform is expensive for how little of it we use.","But licence cost isn't what holds the product back.","The vendor owns the data model and the release cycle.","So every product change waits on someone else's roadmap.","Make the case on what the business cannot build, then move to services the team owns."],take:"Argue from the constraint that actually blocks you."},
+ {name:"Freeing up analysis",where:"LabCorp",steps:["Analysts need to run studies over large lab datasets.","The legacy system runs one study at a time.","So work queues up, and the business can't explore freely.","Move the computation to elastic batch compute in the cloud, keeping the link to on-premises data.","Now many studies run side by side."],take:"Remove the bottleneck instead of tuning the queue."},
+ {name:"Controlling an agent",where:"Research",steps:["Tell a coding agent in its prompt how to behave: watch the clock, don't repeat yourself, don't lose your work.","It follows those rules inconsistently.","Wasted and malformed steps use up its time budget.","Warnings returned by its tools coincide with it breaking out of loops.","Put control in tool feedback, required response structure and fixed procedures, not in prompt rules."],take:"Signals, not rules."},
+ {name:"Trusting a benchmark",where:"Research",steps:["The agent fails a task.","Is the fix wrong, or is the test?","Check every task: the reference fix should pass, and unchanged code should fail.","Nearly half the tasks fail that check.","Validate the evaluation before trusting what it says about the agent."],take:"An evaluation is a system too. Test it like one."}
+];
+let ci=0,si=1;
+const tabs=document.getElementById('tabs'),chain=document.getElementById('chain'),next=document.getElementById('next'),prog=document.getElementById('prog'),take=document.getElementById('take');
+const drawTabs=()=>{tabs.innerHTML=chains.map((c,i)=>`<button role="tab" type="button" aria-selected="${i===ci}" data-i="${i}"><small>${esc(c.where)}</small>${esc(c.name)}</button>`).join('')};
+const drawChain=()=>{const c=chains[ci],n=c.steps.length,s=c.steps.slice(0,si),done=si>=n;
+ chain.innerHTML=s.map((t,i)=>(i?'<li class="q">ततः किम्</li>':'')+`<li>${esc(t)}</li>`).join('');
+ prog.textContent=`${c.where} · step ${si} of ${n}`;
+ take.hidden=!done;take.innerHTML=done?`<span>The lesson</span>${esc(c.take)}`:'';
+ next.textContent=done?(ci<chains.length-1?'Next decision':'Back to the first'):'Then what?'};
+const go=i=>{ci=i;si=1;drawTabs();drawChain()};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+next.addEventListener('click',()=>{if(si<chains[ci].steps.length){si++;drawChain()}else go((ci+1)%chains.length)});
+document.getElementById('reset').addEventListener('click',()=>{si=1;drawChain()});
+document.getElementById('then-what').addEventListener('keydown',e=>{if((e.key==='ArrowRight'||e.key==='Enter')&&!e.target.closest('button,a')){e.preventDefault();next.click()}});
+drawTabs();drawChain();
+
+const svg=document.getElementById('tree'),NS='http://www.w3.org/2000/svg';
+const D=5,lv=[];
+for(let d=0;d<D;d++){const n=2**d,row=[];for(let k=0;k<n;k++)row.push({x:40+d*128,y:250+(k-(n-1)/2)*(440/Math.max(n,2))*(d?1:0)});lv.push(row)}
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const g=mk('text',{x:300,y:300,'text-anchor':'middle','font-size':150,class:'deva'});g.textContent='ततः किम्';svg.appendChild(g);
+const edges={};
+for(let d=1;d<D;d++)lv[d].forEach((c,k)=>{const p=lv[d-1][k>>1],mx=(p.x+c.x)/2;const e=mk('path',{d:`M${p.x},${p.y} C${mx},${p.y} ${mx},${c.y} ${c.x},${c.y}`,class:'edge'});svg.appendChild(e);edges[d+'-'+k]=e});
+const nodes={};
+lv.forEach((row,d)=>row.forEach((c,k)=>{const n=mk('circle',{cx:c.x,cy:c.y,r:d?6.5:10,class:'node'});svg.appendChild(n);nodes[d+'-'+k]=n}));
+const light=()=>{svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));let k=0;nodes['0-0'].classList.add('on');for(let d=1;d<D;d++){k=k*2+(Math.random()<.5?0:1);edges[d+'-'+k].classList.add('on');nodes[d+'-'+k].classList.add('on')}};
+light();
+let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(!reduce)setInterval(light,2600);
+}
+</script>
+</body>
+</html>
