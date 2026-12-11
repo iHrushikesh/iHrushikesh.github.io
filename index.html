@@ -22,7 +22,7 @@ document.documentElement.setAttribute('data-theme',t);document.documentElement.c
 <style>
 /* VOICE: calm, exact, a reading room rather than a brochure
    IDEA: the page is one long question, tataḥ kiṁ ("then what?"), asked of each part of the work
-   PICTURE: the branching-paths painting sits top right and fades into the page as you scroll; the meditation sits faded at the right of the "Then what?" heading
+   PICTURE: light and dark paintings swap with the theme; the branching-paths painting sits top right and fades into the page as you scroll; the meditation sits faded at the right of the "Then what?" heading
    COLOUR and TYPE: warm off-white paper, deep green ink, forest-green accent, a rare muted rose;
    Newsreader headings, Source Serif 4 body, Inter for small labels, Tiro Devanagari for the motif
    LAYOUT: one reading column; the hero text sits left over the faded edge of the painting; a dark theme flips paper to night */
@@ -31,8 +31,8 @@ document.documentElement.setAttribute('data-theme',t);document.documentElement.c
  --accent:#2f5442;--accent2:#43705a;--rose:#9a504a;--line:#dccfb8;--chip:#ebe0cc;
  --plate:none;color-scheme:light}
 :root[data-theme=dark]{
- --bg:#121813;--paper:#18201a;--ink:#e8e2d4;--soft:#cfcab9;--mute:#9ca394;
- --accent:#93bba2;--accent2:#b3d2be;--rose:#d4938b;--line:#2b362e;--chip:#1f2a22;
+ --bg:#0a130f;--paper:#111c16;--ink:#e8e2d4;--soft:#cfcab9;--mute:#9ca394;
+ --accent:#93bba2;--accent2:#b3d2be;--rose:#d4938b;--line:#24312a;--chip:#17231c;
  --plate:brightness(.82) saturate(.85);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -73,7 +73,10 @@ header.hero{position:relative;overflow:hidden;padding:96px 0 56px;min-height:cal
  -webkit-mask-composite:source-in;
  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 22%,#000 42%),linear-gradient(to bottom,#000 62%,transparent 100%);
  mask-composite:intersect}
-:root[data-theme=dark] .hero-art img{opacity:.7}
+picture.for-dark,:root[data-theme=dark] picture.for-light{display:none}
+:root[data-theme=dark] picture.for-dark{display:contents}
+picture.for-light{display:contents}
+:root[data-theme=dark] .hero-art img,:root[data-theme=dark] .tw-bg{filter:none}
 @media (max-width:900px){
  header.hero{min-height:0;padding-top:0}
  .hero-art{position:relative;width:100%;margin-bottom:-12%}
@@ -93,7 +96,8 @@ header.hero{position:relative;overflow:hidden;padding:96px 0 56px;min-height:cal
  -webkit-mask-composite:source-in;
  mask-image:linear-gradient(to right,transparent 0%,#000 30%),linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);
  mask-composite:intersect}
-:root[data-theme=dark] .tw-bg{opacity:.25}
+:root[data-theme=dark] .tw-bg{opacity:.9}
+.tw-tree{object-position:10% 50%}
 @media (max-width:1080px){.tw-bg{display:none}}
 
 /* sections */
@@ -207,9 +211,13 @@ footer .deva{display:block;font-size:26px;color:var(--accent);margin-bottom:8px}
 
 <header id="top" class="hero">
   <figure class="hero-art" id="hero-art" aria-hidden="true">
-    <picture>
+    <picture class="for-light">
       <source srcset="assets/branching-paths.webp" type="image/webp">
       <img src="assets/branching-paths.jpg" width="1672" height="941" alt="" fetchpriority="high">
+    </picture>
+    <picture class="for-dark">
+      <source srcset="assets/emerald-paths-dark.webp" type="image/webp">
+      <img src="assets/emerald-paths-dark.jpg" width="1672" height="941" alt="" loading="lazy">
     </picture>
   </figure>
   <div class="wide"><div class="hero-text">
@@ -340,9 +348,13 @@ footer .deva{display:block;font-size:26px;color:var(--accent);margin-bottom:8px}
 
 <section id="then-what">
   <div class="tw-head reveal">
-    <picture>
+    <picture class="for-light">
       <source srcset="assets/meditation-wide.webp" type="image/webp">
       <img class="tw-bg" src="assets/meditation-wide.jpg" width="1200" height="675" alt="" aria-hidden="true" loading="lazy">
+    </picture>
+    <picture class="for-dark">
+      <source srcset="assets/meditation-tree-dark.webp" type="image/webp">
+      <img class="tw-bg tw-tree" src="assets/meditation-tree-dark.jpg" width="1200" height="675" alt="" aria-hidden="true" loading="lazy">
     </picture>
     <div class="col">
     <div class="sec-head"><span class="label">IV</span></div>
